@@ -16,6 +16,10 @@ BEGIN
     
     DELETE FROM sponsor WHERE id_sponsor=5;
     ROLLBACK;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE(SQLERRM);
+        ROLLBACK;
 END;
 /
 

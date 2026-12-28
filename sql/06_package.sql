@@ -126,6 +126,8 @@ BEGIN
 
     pachet_gestiune_festival.raport_vanzari_tip('VIP');
     
-    ROLLBACK; 
+    ROLLBACK;
+    DELETE FROM client WHERE email = 'james@example.com';
+    COMMIT;
 END;
 /

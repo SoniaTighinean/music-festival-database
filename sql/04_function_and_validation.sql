@@ -65,6 +65,7 @@ BEGIN
     JOIN editie e ON e.id_editie=tb.id_editie
     JOIN concert co ON co.id_editie=e.id_editie
     WHERE c.email=p_email_client AND co.id_concert=p_id_concert
+      AND tb.denumire NOT LIKE '%Camping%'
     ORDER BY CASE WHEN b.status = 'VALID' THEN 0 ELSE 1 END, b.id_bilet
     FETCH FIRST 1 ROWS ONLY;
     
